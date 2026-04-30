@@ -1,0 +1,73 @@
+{
+    "world": {
+        "width": 20.0,
+        "height": 20.0,
+        "landmarks": [
+            [4.0, 4.0],
+            [16.0, 4.0],
+            [16.0, 16.0],
+            [4.0, 16.0],
+            [10.0, 10.0]
+        ],
+        "obstacles": [
+            [6.5, 8.5, 7.5, 9.5],
+            [12.5, 8.5, 13.5, 9.5],
+            [6.5, 13.5, 7.5, 14.5],
+            [12.5, 13.5, 13.5, 14.5]
+        ]
+    },
+    "robot": {
+        "init_x": 5.0,
+        "init_y": 5.0,
+        "init_theta": 0.0,
+        "v": 1.0,
+        "omega": 0.15
+    },
+    "sensor": {
+        "img_size": 512,
+        "max_range": 15.0,
+        "noise_a": 35.0,
+        "noise_b": 20.0,
+        "noise_a_schedule": [
+            [0, 20.0],
+            [800, 80.0],
+            [1600, 20.0]
+        ]
+    },
+    "filter": {
+        "n_particles": 500,
+        "sigma_xy": 0.2,
+        "sigma_theta": 0.2,
+        "sigma_bearing": 0.15,
+        "sigma_distance": 0.4,
+        "sigma_v_predict": 0.02,
+        "sigma_omega_predict": 0.01
+    },
+    "policy": {
+        "uncertainty_threshold": 0.0012,
+        "deescalate_ratio": 0.75,
+        "dwell_steps": 4,
+        "pipeline": ["median_denoise", "clahe"]
+    },
+    "simulation": {
+        "steps": 1600,
+        "dt": 0.1,
+        "sigma_v": 0.01,
+        "sigma_omega": 0.005,
+        "seed": 12
+    },
+    "output": {
+        "videos": [
+            {
+                "fps": 60.0,
+                "path": "output/{mode}.mp4",
+                "panels": [
+                    { "source": "sensor", "annotate": false },
+                    { "source": "processed", "annotate": true }
+                ]
+            }
+        ],
+        "photos_path": "output/pics/{mode}.png",
+        "csv_path": "output/{mode}.csv"
+    }
+}

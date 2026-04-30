@@ -1,0 +1,70 @@
+{
+    "world": {
+        "width": 20.0,
+        "height": 20.0,
+        "landmarks": [
+            [4.0, 4.0],
+            [13.0, 7.0],
+            [10, 10],
+            [15.0, 18.0],
+            [4.0, 15.0]
+        ],
+        "obstacles": []
+    },
+    "robot": {
+        "init_x": 9.0,
+        "init_y": 2.5,
+        "init_theta": 0.0,
+        "v": 1.0,
+        "omega": 0.15
+    },
+    "sensor": {
+        "img_size": 512,
+        "max_range": 6,
+        "noise_a": 100.0,
+        "noise_b": 20.0,
+        "noise_a_schedule": [
+            [0,   25.0],
+            [100, 25.0],
+            [200, 100.0],
+            [260, 100.0],
+            [360, 25.0],
+            [400, 25.0]
+        ]
+    },
+    "filter": {
+        "n_particles": 500,
+        "sigma_xy": 0.2,
+        "sigma_theta": 0.2,
+        "sigma_bearing": 0.15,
+        "sigma_distance": 0.4,
+        "sigma_v_predict": 0.02,
+        "sigma_omega_predict": 0.01
+    },
+    "policy": {
+        "uncertainty_threshold": 0.002,
+        "deescalate_ratio": 0.7,
+        "dwell_steps": 10,
+        "pipeline": ["median_denoise", "gamma_correction", "clahe"]
+    },
+    "simulation": {
+        "steps": 1200,
+        "dt": 0.1,
+        "sigma_v": 0.01,
+        "sigma_omega": 0.005,
+        "seed": 42
+    },
+    "output": {
+        "videos": [
+            {
+                "fps": 60.0,
+                "path": "output/swap_demo/{mode}.mp4",
+                "panels": [
+                    { "source": "sensor", "annotate": false },
+                    { "source": "processed", "annotate": false}
+                ]
+            }
+        ],
+        "csv_path": "output/swap_demo/{mode}.csv"
+    }
+}
